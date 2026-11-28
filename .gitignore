@@ -1,11 +1,11 @@
 build/
- dist/
- *.spec
- __pycache__/
- *.py[cod]
- .venv/
- venv/
- fileswipe_state.json
- fileswipe.ico
+dist/
+*.spec
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+fileswipe_state.json
+fileswipe.ico
 fileswipe.png
- .vscode/
+.vscode/
