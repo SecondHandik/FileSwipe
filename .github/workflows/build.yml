@@ -17,7 +17,7 @@
          - name: Install dependencies
            run: |
              python -m pip install --upgrade pip
-             pip install -r requirements.txt PyQt6 PyQt6-WebEngine
+             pip install -r requirements.txt PyQt6 PyQt6-WebEngine qtpy
          - name: Build Windows EXE
            run: |
              pyinstaller --noconsole --onefile --name=FileSwipe-Windows file_swipe.py
@@ -38,7 +38,7 @@
              sudo apt-get update
              sudo apt-get install -y libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libnss3
              python -m pip install --upgrade pip
-             pip install -r requirements.txt PyQt6 PyQt6-WebEngine
+             pip install -r requirements.txt PyQt6 PyQt6-WebEngine qtpy
          - name: Build Linux Binary
            run: |
              pyinstaller --noconsole --onefile --name=FileSwipe-Linux-x86_64 file_swipe.py
