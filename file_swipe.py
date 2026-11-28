@@ -532,7 +532,17 @@ class FileSwipeAPI:
                     subprocess.Popen(["open", str(p)])
             else:
                 if reveal_in_explorer:
-                    subprocess.Popen(["xdg-open", str(p.parent)])
+                    uri = p.resolve().as_uri()
+                    try:
+                        subprocess.Popen([
+                            "dbus-send", "--session", "--print-reply",
+                            "--dest=org.freedesktop.FileManager1",
+                            "/org/freedesktop/FileManager1",
+                            "org.freedesktop.FileManager1.ShowItems",
+                            f"array:string:{uri}", "string:"
+                        ])
+                    except Exception:
+                        subprocess.Popen(["xdg-open", str(p.parent)])
                 else:
                     subprocess.Popen(["xdg-open", str(p)])
             return {"ok": True, "revealed": reveal_in_explorer}
