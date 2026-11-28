@@ -536,6 +536,9 @@ class FileSwipeAPI:
                     clean_env["LD_LIBRARY_PATH"] = clean_env["LD_LIBRARY_PATH_ORIG"]
                 else:
                     clean_env.pop("LD_LIBRARY_PATH", None)
+                for k in list(clean_env.keys()):
+                    if k.startswith(("QT_", "QML", "_MEI", "PYINSTALLER")):
+                        clean_env.pop(k, None)
                 if reveal_in_explorer:
                     uri = p.resolve().as_uri()
                     res = subprocess.run(
