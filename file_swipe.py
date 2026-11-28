@@ -531,20 +531,29 @@ class FileSwipeAPI:
                 else:
                     subprocess.Popen(["open", str(p)])
             else:
+                clean_env = os.environ.copy()
+                if "LD_LIBRARY_PATH_ORIG" in clean_env:
+                    clean_env["LD_LIBRARY_PATH"] = clean_env["LD_LIBRARY_PATH_ORIG"]
+                else:
+                    clean_env.pop("LD_LIBRARY_PATH", None)
                 if reveal_in_explorer:
                     uri = p.resolve().as_uri()
-                    try:
-                        subprocess.Popen([
+                    res = subprocess.run(
+                        [
                             "dbus-send", "--session", "--print-reply",
                             "--dest=org.freedesktop.FileManager1",
                             "/org/freedesktop/FileManager1",
                             "org.freedesktop.FileManager1.ShowItems",
                             f"array:string:{uri}", "string:"
-                        ])
-                    except Exception:
-                        subprocess.Popen(["xdg-open", str(p.parent)])
+                        ],
+                        env=clean_env,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                    )
+                    if res.returncode != 0:
+                        subprocess.Popen(["xdg-open", str(p.parent)], env=clean_env)
                 else:
-                    subprocess.Popen(["xdg-open", str(p)])
+                    subprocess.Popen(["xdg-open", str(p)], env=clean_env)
             return {"ok": True, "revealed": reveal_in_explorer}
         except Exception as exc:
             return {"ok": False, "error": str(exc)}
